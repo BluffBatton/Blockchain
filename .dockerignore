@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+data/
+wallets/
+*.pem
+*.key
+chain*.json
+benchmark.png

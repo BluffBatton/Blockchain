@@ -1,0 +1,106 @@
+services:
+  node1:
+    build: .
+    container_name: blockchain-node1
+    ports:
+      - "5001:5000"
+    environment:
+      NODE_HOST: "0.0.0.0"
+      NODE_PORT: "5000"
+      NODE_URL: "http://node1:5000"
+      PEERS: "http://node1:5000,http://node2:5000,http://node3:5000,http://node4:5000,http://node5:5000"
+      STORAGE_PATH: "/app/data/chain_node1.json"
+      DIFFICULTY: "2"
+      MINING_REWARD: "50"
+      MAX_TX_PER_BLOCK: "10"
+    volumes:
+      - node1_data:/app/data
+    networks:
+      - blockchain-net
+
+  node2:
+    build: .
+    container_name: blockchain-node2
+    ports:
+      - "5002:5000"
+    environment:
+      NODE_HOST: "0.0.0.0"
+      NODE_PORT: "5000"
+      NODE_URL: "http://node2:5000"
+      PEERS: "http://node1:5000,http://node2:5000,http://node3:5000,http://node4:5000,http://node5:5000"
+      STORAGE_PATH: "/app/data/chain_node2.json"
+      DIFFICULTY: "2"
+      MINING_REWARD: "50"
+      MAX_TX_PER_BLOCK: "10"
+    volumes:
+      - node2_data:/app/data
+    networks:
+      - blockchain-net
+
+  node3:
+    build: .
+    container_name: blockchain-node3
+    ports:
+      - "5003:5000"
+    environment:
+      NODE_HOST: "0.0.0.0"
+      NODE_PORT: "5000"
+      NODE_URL: "http://node3:5000"
+      PEERS: "http://node1:5000,http://node2:5000,http://node3:5000,http://node4:5000,http://node5:5000"
+      STORAGE_PATH: "/app/data/chain_node3.json"
+      DIFFICULTY: "2"
+      MINING_REWARD: "50"
+      MAX_TX_PER_BLOCK: "10"
+    volumes:
+      - node3_data:/app/data
+    networks:
+      - blockchain-net
+
+  node4:
+    build: .
+    container_name: blockchain-node4
+    ports:
+      - "5004:5000"
+    environment:
+      NODE_HOST: "0.0.0.0"
+      NODE_PORT: "5000"
+      NODE_URL: "http://node4:5000"
+      PEERS: "http://node1:5000,http://node2:5000,http://node3:5000,http://node4:5000,http://node5:5000"
+      STORAGE_PATH: "/app/data/chain_node4.json"
+      DIFFICULTY: "2"
+      MINING_REWARD: "50"
+      MAX_TX_PER_BLOCK: "10"
+    volumes:
+      - node4_data:/app/data
+    networks:
+      - blockchain-net
+
+  node5:
+    build: .
+    container_name: blockchain-node5
+    ports:
+      - "5005:5000"
+    environment:
+      NODE_HOST: "0.0.0.0"
+      NODE_PORT: "5000"
+      NODE_URL: "http://node5:5000"
+      PEERS: "http://node1:5000,http://node2:5000,http://node3:5000,http://node4:5000,http://node5:5000"
+      STORAGE_PATH: "/app/data/chain_node5.json"
+      DIFFICULTY: "2"
+      MINING_REWARD: "50"
+      MAX_TX_PER_BLOCK: "10"
+    volumes:
+      - node5_data:/app/data
+    networks:
+      - blockchain-net
+
+networks:
+  blockchain-net:
+    driver: bridge
+
+volumes:
+  node1_data:
+  node2_data:
+  node3_data:
+  node4_data:
+  node5_data:

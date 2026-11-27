@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.coverage
+
+# Private keys and wallets (never commit)
+*.pem
+*.key
+*private_key*
+wallets/
+
+# Local blockchain storage / database files
+chain*.json
+*chain*.json
+*.db
+*.sqlite
+*.sqlite3
+data/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

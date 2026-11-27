@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+requests
+ecdsa
+pytest
+matplotlib
+httpx
